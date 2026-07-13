@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vanshika Keswani — Content & Social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6F0;
+    --ink:#15171A;
+    --coral:#FF5A36;
+    --indigo:#3A3DF0;
+    --mute:#8A8578;
+    --line: rgba(21,23,26,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:700; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--mute);
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,246,240,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .nav-mark{font-family:'Space Grotesk'; font-weight:700; font-size:18px;}
+  .nav-links{display:flex; gap:28px; list-style:none; font-size:14px; font-weight:500;}
+  .nav-links a{padding:6px 0; border-bottom:2px solid transparent; transition:border-color .2s;}
+  .nav-links a:hover{border-color:var(--coral);}
+  @media(max-width:640px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{
+    padding:96px 0 48px;
+    position:relative;
+  }
+  .hero .eyebrow{margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(48px, 9vw, 108px);
+    line-height:0.95;
+    text-transform:uppercase;
+  }
+  .hero h1 .accent{color:var(--coral);}
+  .hero-sub{
+    max-width:560px;
+    margin-top:24px;
+    font-size:18px;
+    line-height:1.55;
+    color:#3a3a3a;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px;
+    border-radius:999px;
+    font-size:14px; font-weight:600;
+    border:1.5px solid var(--ink);
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-solid{background:var(--ink); color:var(--paper);}
+  .btn-solid:hover{background:var(--coral); border-color:var(--coral); transform:translateY(-2px);}
+  .btn-outline:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+
+  /* MARQUEE */
+  .marquee{
+    background:var(--ink);
+    color:var(--paper);
+    transform:rotate(-1.2deg);
+    margin:56px -6vw 0;
+    padding:16px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .marquee span{
+    display:inline-block;
+    font-family:'Space Grotesk';
+    font-weight:600;
+    font-size:20px;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    animation: scroll 26s linear infinite;
+  }
+  .marquee .tag{color:var(--coral); margin:0 18px;}
+  @keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  section{padding:88px 0;}
+  .section-head{margin-bottom:44px;}
+  .section-head h2{font-size:clamp(30px,4vw,44px); text-transform:uppercase;}
+  .section-head .eyebrow{margin-bottom:10px;}
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:56px;
+    align-items:start;
+  }
+  .about-grid p{font-size:17px; line-height:1.7; color:#333; margin-bottom:16px;}
+  .stat-card{
+    background:var(--ink); color:var(--paper);
+    border-radius:20px; padding:28px;
+    margin-bottom:16px;
+  }
+  .stat-card .num{font-family:'Space Grotesk'; font-size:44px; font-weight:700; color:var(--coral);}
+  .stat-card .label{font-size:13px; color:#cfcfcf; margin-top:4px;}
+  @media(max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* SKILLS */
+  .pill-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    padding:9px 18px;
+    font-size:14px; font-weight:500;
+    background:#fff;
+  }
+  .pill.coral{border-color:var(--coral); color:var(--coral);}
+  .pill.indigo{border-color:var(--indigo); color:var(--indigo);}
+  .skill-group{margin-bottom:22px;}
+  .skill-group .eyebrow{margin-bottom:10px;}
+
+  /* CONCEPT CARDS (signature) */
+  .concepts{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  @media(max-width:900px){ .concepts{grid-template-columns:1fr;} }
+  .concept-card{
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:#fff;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .concept-card:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(21,23,26,0.12);}
+  .concept-visual{
+    height:210px;
+    display:flex; align-items:center; justify-content:center;
+    padding:22px;
+    position:relative;
+  }
+  .concept-visual.c1{background:linear-gradient(135deg,#FF5A36 0%, #FF8A65 100%);}
+  .concept-visual.c2{background:linear-gradient(135deg,#3A3DF0 0%, #6E71FF 100%);}
+  .concept-visual.c3{background:var(--ink);}
+  .mock-slide{
+    background:rgba(255,255,255,0.96);
+    border-radius:12px;
+    width:100%; height:100%;
+    padding:18px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    font-family:'Space Grotesk';
+    color:var(--ink);
+  }
+  .mock-slide .k{font-size:11px; font-family:'IBM Plex Mono'; text-transform:uppercase; color:var(--mute);}
+  .mock-slide .big{font-size:22px; font-weight:700; line-height:1.15;}
+  .mock-reel{
+    color:#fff; text-align:left; width:100%;
+  }
+  .mock-reel .k{font-family:'IBM Plex Mono'; font-size:11px; color:#9CA0FF; text-transform:uppercase;}
+  .mock-reel .line{font-size:14px; margin-top:10px; line-height:1.5; color:#eee;}
+  .mock-reel .line b{color:#fff;}
+  .concept-body{padding:22px;}
+  .concept-body .tag{font-family:'IBM Plex Mono'; font-size:11px; text-transform:uppercase; color:var(--coral); letter-spacing:.06em;}
+  .concept-body h3{font-size:19px; margin-top:8px;}
+  .concept-body p{font-size:14px; color:#555; margin-top:8px; line-height:1.55;}
+
+  /* EXPERIENCE */
+  .exp-item{
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    gap:24px;
+    padding:28px 0;
+    border-top:1px solid var(--line);
+  }
+  .exp-item:last-child{border-bottom:1px solid var(--line);}
+  .exp-item .role{font-size:20px; font-weight:700; font-family:'Space Grotesk';}
+  .exp-item .org{color:var(--mute); font-size:14px; margin-top:2px;}
+  .exp-item ul{margin-top:12px; padding-left:18px; color:#333; font-size:15px; line-height:1.6;}
+  .exp-item ul li{margin-bottom:6px;}
+  @media(max-width:700px){ .exp-item{grid-template-columns:1fr;} }
+
+  /* FOOTER / CONTACT */
+  footer{
+    background:var(--ink);
+    color:var(--paper);
+    padding:72px 0 40px;
+  }
+  footer h2{font-size:clamp(30px,5vw,52px); text-transform:uppercase; margin-bottom:20px;}
+  .footer-links{display:flex; gap:16px; flex-wrap:wrap; margin-top:28px;}
+  footer .btn-solid{background:var(--coral); border-color:var(--coral);}
+  footer .btn-outline{border-color:#565656; color:var(--paper);}
+  footer .btn-outline:hover{background:var(--paper); color:var(--ink);}
+  .footer-meta{
+    margin-top:64px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.14);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:13px; color:#8b8b8b; font-family:'IBM Plex Mono';
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <div class="nav-mark">VK</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#concepts">Concepts</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Satna, MP — Final-Year B.Tech Student</div>
+      <h1>Vanshika<br>Kes<span class="accent">wani</span></h1>
+      <p class="hero-sub">
+        I turn briefs into scroll-stopping content. Equal parts curious researcher and
+        hands-on creator — I use AI tools like ChatGPT, Claude, and Midjourney to move fast
+        from idea to finished post, poster, or reel, without losing the thinking in between.
+      </p>
+      <div class="hero-cta">
+        <a href="https://www.instagram.com/_vanshika_keshwani_" target="_blank" class="btn btn-solid">Instagram ↗</a>
+        <a href="https://www.linkedin.com/in/vanshika-keshwani-a9975b356" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+        <a href="mailto:vanshikakeshwani7722@gmail.com" class="btn btn-outline">Email me</a>
+      </div>
+    </div>
+
+    <div class="marquee">
+      <span>
+        CONTENT&nbsp;STRATEGY <span class="tag">•</span> CANVA <span class="tag">•</span> AI-ASSISTED DESIGN <span class="tag">•</span> REELS & CAROUSELS <span class="tag">•</span> B2B STORYTELLING <span class="tag">•</span>
+        CONTENT&nbsp;STRATEGY <span class="tag">•</span> CANVA <span class="tag">•</span> AI-ASSISTED DESIGN <span class="tag">•</span> REELS & CAROUSELS <span class="tag">•</span> B2B STORYTELLING <span class="tag">•</span>
+      </span>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="section-head">
+          <div class="eyebrow">01 — About</div>
+          <h2>Analytical brain,<br>creative instinct</h2>
+        </div>
+        <p>
+          I'm a final-year Computer Science student who fell into content and social media
+          almost by accident — and stayed because it's where research, design, and storytelling
+          all meet. My technical background means I actually enjoy the "boring" part most people
+          skip: understanding the audience and the brief before touching Canva.
+        </p>
+        <p>
+          At The Digital Experts, that habit turned into a real result — the campaigns I researched
+          and helped shape improved effectiveness by 15%. I'm now looking to bring that same
+          context-first approach to a bold, consumer-style B2B brand.
+        </p>
+      </div>
+      <div>
+        <div class="stat-card">
+          <div class="num">15%</div>
+          <div class="label">Improvement in campaign effectiveness through research-backed content decisions at The Digital Experts</div>
+        </div>
+        <div class="stat-card" style="background:#fff; color:var(--ink); border:1.5px solid var(--line);">
+          <div class="num" style="color:var(--indigo);">3</div>
+          <div class="label" style="color:var(--mute);">Platforms I actively create for and study — Instagram, LinkedIn, YouTube</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">02 — Toolkit</div>
+        <h2>What I create with</h2>
+      </div>
+      <div class="skill-group">
+        <div class="eyebrow">AI tools</div>
+        <div class="pill-row">
+          <span class="pill coral">ChatGPT</span>
+          <span class="pill coral">Claude</span>
+          <span class="pill coral">Midjourney</span>
+          <span class="pill coral">ElevenLabs</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="eyebrow">Design & video</div>
+        <div class="pill-row">
+          <span class="pill">Canva</span>
+          <span class="pill">Poster & Carousel Design</span>
+          <span class="pill">Video Editing (CapCut / Reels)</span>
+          <span class="pill">PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="eyebrow">Strategy & analysis</div>
+        <div class="pill-row">
+          <span class="pill indigo">Campaign Performance Analysis</span>
+          <span class="pill indigo">Market Research</span>
+          <span class="pill indigo">MS Excel</span>
+          <span class="pill indigo">Power BI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concepts">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">03 — Concept Pitches</div>
+        <h2>If I joined Zycus tomorrow</h2>
+        <p style="color:#555; font-size:15px; margin-top:10px; max-width:640px;">
+          A few quick content concepts I sketched for Zycus specifically — thinking about the brief
+          (bold, consumer-style B2B), the audience (procurement & finance leaders), and how Merlin AI
+          could headline each format.
+        </p>
+      </div>
+      <div class="concepts">
+
+        <div class="concept-card">
+          <div class="concept-visual c1">
+            <div class="mock-slide">
+              <div class="k">LinkedIn Carousel · Slide 1/5</div>
+              <div class="big">Your procurement team is drowning in approvals.<br>Merlin AI isn't.</div>
+              <div class="k">→ swipe</div>
+            </div>
+          </div>
+          <div class="concept-body">
+            <div class="tag">LinkedIn Carousel</div>
+            <h3>"Drowning in Approvals"</h3>
+            <p>A 5-slide carousel opening with a relatable procurement pain point, building to a Merlin AI capability, closing on a soft CTA. Built for feed scroll-stop, not a sales pitch.</p>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-visual c2">
+            <div class="mock-reel">
+              <div class="k">Instagram Reel · Script Draft</div>
+              <div class="line"><b>0–2s:</b> "POV: it's month-end and your invoices are still in 6 different inboxes."</div>
+              <div class="line"><b>3–6s:</b> Cut to calm dashboard view — "Meanwhile, Merlin AI already sorted it."</div>
+              <div class="line"><b>7–10s:</b> Text overlay: "Procurement, but make it painless."</div>
+            </div>
+          </div>
+          <div class="concept-body">
+            <div class="tag">Instagram Reel</div>
+            <h3>"Month-End Chaos"</h3>
+            <p>A relatable-office-chaos-to-calm format — trending audio energy applied to a B2B problem, without losing the product message.</p>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-visual c3">
+            <div class="mock-slide" style="background:transparent; color:#fff;">
+              <div class="k" style="color:#9CA0FF;">Quote Graphic · Poster</div>
+              <div class="big" style="font-size:26px;">"Strategic value<br>starts where cost<br>control ends."</div>
+              <div class="k" style="color:#9CA0FF;">— Zycus POV</div>
+            </div>
+          </div>
+          <div class="concept-body">
+            <div class="tag">Poster / Quote Card</div>
+            <h3>"Strategic Value" Series</h3>
+            <p>A recurring bold-quote template for thought-leadership snippets — fast to produce in Canva, easy to reuse for every CPO insight Zycus wants to spotlight.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">04 — Experience</div>
+        <h2>Where this came from</h2>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="role">Researcher &<br>Operations Analyst</div>
+          <div class="org">The Digital Experts</div>
+          <div class="org">May 2024 – Aug 2025</div>
+        </div>
+        <ul>
+          <li>Conducted market research and competitor analysis to support content and campaign strategy.</li>
+          <li>Helped drive a 15% improvement in campaign effectiveness through data-backed content decisions.</li>
+          <li>Collaborated across teams to streamline reporting and speed up content turnaround.</li>
+          <li>Prepared visual reports and presentations for senior management.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="role">Core Committee Member</div>
+          <div class="org">VITS College</div>
+          <div class="org">2023 – 2024</div>
+        </div>
+        <ul>
+          <li>Supervised event promotion across communication channels, driving turnout and engagement.</li>
+          <li>Coordinated logistics and communications between committees, faculty, and students.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="eyebrow" style="color:#9CA0FF;">05 — Let's talk</div>
+      <h2>Got a brief?<br>Send it my way.</h2>
+      <p style="color:#c9c9c9; max-width:480px; font-size:16px; line-height:1.6;">
+        Open to social media & content internships — currently most excited about
+        bold B2B brands that don't take themselves too seriously.
+      </p>
+      <div class="footer-links">
+        <a href="mailto:vanshikakeshwani7722@gmail.com" class="btn btn-solid">vanshikakeshwani7722@gmail.com</a>
+        <a href="https://www.instagram.com/_vanshika_keshwani_" target="_blank" class="btn btn-outline">Instagram ↗</a>
+        <a href="https://www.linkedin.com/in/vanshika-keshwani-a9975b356" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      </div>
+      <div class="footer-meta">
+        <div>Vanshika Keswani — Satna, Madhya Pradesh</div>
+        <div>+91 8889143776</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
